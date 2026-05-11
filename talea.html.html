@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/jpeg" href="icon.jpeg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talea Coast Menu</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #e9e1d2;
+  color: #2e2923;
+}
+
+.wrapper {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 290px 1fr;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: #ffffff;
+  padding: 30px 22px;
+  border-right: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 10px 0 35px rgba(0,0,0,0.06);
+}
+
+.sidebar img {
+  width: 100%;
+  border-radius: 22px;
+  margin-bottom: 25px;
+}
+
+.sidebar h1 {
+  font-size: 25px;
+  letter-spacing: 4px;
+  text-align: center;
+  color: #3d3730;
+}
+
+.sidebar p {
+  text-align: center;
+  color: #4b8f91;
+  font-style: italic;
+  margin: 8px 0 25px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #3d3730;
+  background: #f4efe6;
+  padding: 13px 16px;
+  border-radius: 16px;
+  font-weight: 600;
+  transition: 0.25s;
+}
+
+.nav a:hover {
+  background: #4b8f91;
+  color: white;
+  transform: translateX(5px);
+}
+
+.content {
+  padding: 45px;
+  background:
+    radial-gradient(circle at top right, rgba(75,143,145,0.25), transparent 35%),
+    radial-gradient(circle at bottom left, rgba(214,179,106,0.3), transparent 35%),
+    #e9e1d2;
+}
+
+.hero {
+  margin-bottom: 40px;
+  padding: 45px;
+  border-radius: 34px;
+  background: #2e2923;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: rgba(75,143,145,0.5);
+  right: -80px;
+  top: -80px;
+}
+
+.hero h2 {
+  font-size: clamp(42px, 7vw, 78px);
+  line-height: 0.95;
+  color: #f0d28b;
+}
+
+.hero p {
+  margin-top: 18px;
+  max-width: 540px;
+  line-height: 1.7;
+  color: #f4efe6;
+}
+
+.menu-section {
+  margin-bottom: 35px;
+  background: rgba(255,255,255,0.75);
+  border-radius: 30px;
+  padding: 28px;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 18px 45px rgba(0,0,0,0.08);
+  scroll-margin-top: 30px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  border-bottom: 1px solid rgba(0,0,0,0.12);
+  padding-bottom: 14px;
+}
+
+.section-head h2 {
+  font-size: 32px;
+  color: #2e2923;
+}
+
+.tag {
+  background: #4b8f91;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.group-title {
+  color: #4b8f91;
+  font-size: 21px;
+  margin: 25px 0 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.product {
+  background: #f8f4ed;
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  transition: 0.25s;
+}
+
+.product:hover {
+  background: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+}
+
+.product-name {
+  font-weight: 600;
+}
+
+.price {
+  color: #4b8f91;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.footer {
+  background: #2e2923;
+  color: #f0d28b;
+  border-radius: 28px;
+  padding: 28px;
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+.footer span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer img {
+  height: 22px;
+}
+
+@media(max-width: 850px) {
+  .wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: relative;
+    height: auto;
+  }
+
+  .sidebar img {
+    max-width: 260px;
+    display: block;
+    margin: 0 auto 20px;
+  }
+
+  .nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .content {
+    padding: 20px;
+  }
+
+  .hero {
+    padding: 32px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <aside class="sidebar">
+    <img src="icon.jpeg" alt="Talea Coast Logo">
+    <h1>TALEA COAST</h1>
+    <p>në gji të natyrës</p>
+
+    <nav class="nav">
+      <a href="#kafeteria">Kafeteria</a>
+      <a href="#freskuese">Freskuese</a>
+      <a href="#alkolike">Alkolike</a>
+      <a href="#birra">Birra</a>
+      <a href="#cocktails">Cocktails</a>
+      <a href="#vere">Verë</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+
+    <section class="hero">
+      <h2>Beach Bar<br>Digital Menu</h2>
+      <p>Fresh drinks, cocktails, coffee, beer and premium spirits — served with the Talea Coast atmosphere.</p>
+    </section>
+
+    <section class="menu-section" id="kafeteria">
+      <div class="section-head">
+        <h2>Kafeteria</h2>
+        <span class="tag">Coffee</span>
+      </div>
+
+      <div class="grid">
+        <div class="product"><span class="product-name">Kafe</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span class="product-name">Kafe dopio</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span class="product-name">Kapuçino</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span class="product-name">Makiato</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span class="product-name">Makiato e madhe</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span class="product-name">Kakao</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span class="product-name">Çokollatë e shkrirë</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span class="product-name">Kafe Latte</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span class="product-name">Corretto</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span class="product-name">Dekafeinato</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span class="product-name">Frappé</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span class="product-name">Kapuçino e ftohtë</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span class="product-name">Çokollatë e ftohtë</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span class="product-name">Freddo Macchiato</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span class="product-name">Freddo Espresso</span><span class="price">--- Lekë</span></div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="freskuese">
+      <div class="section-head">
+        <h2>Freskuese</h2>
+        <span class="tag">Soft Drinks</span>
+      </div>
+
+      <div class="grid">
+        <div class="product"><span class="product-name">Red Bull</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span class="product-name">Coca-Cola</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span class="product-name">Coca-Cola Zero</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span class="product-name">Ujë Natyral</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span class="product-name">Ujë me Gaz</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span class="product-name">Ujë Tonik</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span class="product-name">Schweppes</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span class="product-name">Rosé Lemonade</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span class="product-name">Santal</span><span class="price">--- Lekë</span></div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="alkolike">
+      <div class="section-head">
+        <h2>Alkolike</h2>
+        <span class="tag">Premium</span>
+      </div>
+
+      <h3 class="group-title">Vodka</h3>
+      <div class="grid">
+        <div class="product"><span>Absolut</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Grey Goose</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Belvedere</span><span class="price">--- Lekë</span></div>
+      </div>
+
+      <h3 class="group-title">Gin</h3>
+      <div class="grid">
+        <div class="product"><span>Tanqueray</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Hendrick’s</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Gin Mare</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Bombay Sapphire</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Monkey 47</span><span class="price">--- Lekë</span></div>
+      </div>
+
+      <h3 class="group-title">Whiskey</h3>
+      <div class="grid">
+        <div class="product"><span>Jack Daniel’s</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Johnnie Walker Red Label</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Johnnie Walker Black Label</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Johnnie Walker Blue Label</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Gentleman Jack</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Jameson</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Jim Beam</span><span class="price">--- Lekë</span></div>
+      </div>
+
+      <h3 class="group-title">Amaro</h3>
+      <div class="grid">
+        <div class="product"><span>Jägermeister</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Montenegro</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Del Capo</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Disaronno</span><span class="price">--- Lekë</span></div>
+      </div>
+
+      <h3 class="group-title">Tequila</h3>
+      <div class="grid">
+        <div class="product"><span>Sierra</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Don Julio</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Patrón</span><span class="price">--- Lekë</span></div>
+      </div>
+
+      <h3 class="group-title">Konjak</h3>
+      <div class="grid">
+        <div class="product"><span>Vecchia Romagna</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Hennessy</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Metaxa</span><span class="price">--- Lekë</span></div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="birra">
+      <div class="section-head">
+        <h2>Birra</h2>
+        <span class="tag">Beer</span>
+      </div>
+
+      <div class="grid">
+        <div class="product"><span>Heineken</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Korca</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>HB e turbullt</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>HB bjonde</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Corona</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Paulaner</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Tuborg</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Peroni</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Budweiser</span><span class="price">--- Lekë</span></div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="cocktails">
+      <div class="section-head">
+        <h2>Cocktails</h2>
+        <span class="tag">Signature</span>
+      </div>
+
+      <div class="grid">
+        <div class="product"><span>Sex on the Beach</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Tequila Sunrise</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Vodka Sour</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Mojito</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Negroni</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Moscow Mule</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>AMF</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Long Island</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Old Fashioned</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Cuba Libre</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Margarita</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Pornstar Martini</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Aperol Spritz</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Hugo Spritz</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Campari Spritz</span><span class="price">--- Lekë</span></div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="vere">
+      <div class="section-head">
+        <h2>Verë</h2>
+        <span class="tag">Wine</span>
+      </div>
+
+      <h3 class="group-title">Verë e Kuqe</h3>
+      <div class="grid">
+        <div class="product"><span>Wine Name</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Wine Name</span><span class="price">--- Lekë</span></div>
+      </div>
+
+      <h3 class="group-title">Verë e Bardhë</h3>
+      <div class="grid">
+        <div class="product"><span>Wine Name</span><span class="price">--- Lekë</span></div>
+        <div class="product"><span>Wine Name</span><span class="price">--- Lekë</span></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>example@gmail.com</span>
+      <span>+355672013019 || +355695381846</span>
+      <span><img src="logoo.png" alt=""> @taleacoast</span>
+    </footer>
+
+  </main>
+
+</div>
+
+</body>
+</html>
